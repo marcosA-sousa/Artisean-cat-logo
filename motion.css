@@ -66,6 +66,10 @@ body {
   background: linear-gradient(180deg, transparent, rgb(15 3 4 / 18%) 18%, transparent);
 }
 
+.catalog .toolbar {
+  display: none;
+}
+
 .catalog h2::after {
   content: "";
   display: block;
