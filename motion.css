@@ -39,14 +39,6 @@ body {
   z-index: 1;
 }
 
-.hero-text::before {
-  content: "JOIAS ARTESANAIS · FORTALEZA";
-  color: var(--gold);
-  font-size: .68rem;
-  font-weight: 600;
-  letter-spacing: .2em;
-}
-
 .hero h1 {
   max-width: 16ch;
 }
@@ -228,10 +220,6 @@ body {
     min-height: calc(100svh - var(--header));
   }
 
-  .hero-text::before {
-    font-size: .62rem;
-  }
-
   .hero-photo img {
     animation-duration: 1s;
   }
@@ -256,6 +244,156 @@ body {
   }
 }
 
+.hero-text {
+  gap: clamp(16px, 2vw, 24px);
+  padding-inline: clamp(24px, 4vw, 64px);
+}
+
+.hero h1 {
+  line-height: 1.28;
+}
+
+.hero-text p,
+.lead,
+.order p,
+.footer p {
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.lead {
+  max-width: 62ch;
+  margin-top: 12px;
+}
+
+@media (max-width: 699px) {
+  .hero-text {
+    gap: 14px;
+    padding-inline: 16px;
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+  }
+
+  .hero-text p,
+  .lead,
+  .order p,
+  .footer p {
+    font-size: .93rem;
+    line-height: 1.75;
+  }
+}
+
+.testimonials {
+  margin-top: 56px;
+  padding-block: 32px 8px;
+  overflow: hidden;
+  border-top: 1px solid rgb(212 177 109 / 20%);
+}
+
+.feedback-viewport {
+  overflow: hidden;
+  margin-top: 20px;
+  padding-block: 8px 16px;
+}
+
+.feedback-track {
+  display: flex;
+  width: max-content;
+  animation: feedback-marquee 58s linear infinite;
+  will-change: transform;
+}
+
+.feedback-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.feedback-slide {
+  flex: 0 0 clamp(220px, 25vw, 320px);
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid rgb(212 177 109 / 22%);
+  border-radius: 8px;
+  background: var(--velvet-raised);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 24%);
+}
+
+.feedback-slide--wide {
+  flex-basis: clamp(300px, 32vw, 420px);
+  aspect-ratio: 16 / 9;
+}
+
+.feedback-slide--landscape {
+  flex-basis: clamp(260px, 28vw, 360px);
+  aspect-ratio: 5 / 4;
+}
+
+.feedback-slide--tall {
+  flex-basis: clamp(200px, 18vw, 240px);
+  aspect-ratio: 3 / 5;
+}
+
+.feedback-slide img {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.feedback-viewport:hover .feedback-track,
+.feedback-viewport:focus-within .feedback-track {
+  animation-play-state: paused;
+}
+
+@keyframes feedback-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 699px) {
+  .testimonials {
+    margin-top: 36px;
+    padding-block: 24px 8px;
+  }
+
+  .feedback-viewport {
+    margin-top: 16px;
+  }
+
+  .feedback-group {
+    gap: 12px;
+    padding-right: 12px;
+  }
+
+  .feedback-slide {
+    flex-basis: 76vw;
+    max-width: 280px;
+  }
+
+  .feedback-slide--wide {
+    flex-basis: 86vw;
+    max-width: 340px;
+  }
+
+  .feedback-slide--landscape {
+    flex-basis: 80vw;
+    max-width: 300px;
+  }
+
+  .feedback-slide--tall {
+    flex-basis: 62vw;
+    max-width: 220px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -271,5 +409,29 @@ body {
   .order li,
   .card-photo::after {
     transition: none;
+  }
+
+  .feedback-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .feedback-track {
+    width: auto;
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  .feedback-group {
+    padding-right: 0;
+  }
+
+  .feedback-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  .feedback-slide {
+    scroll-snap-align: start;
   }
 }
