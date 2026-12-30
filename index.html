@@ -6,8 +6,52 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="campaign.css">
+<dialog class="year-end" id="year-end-dialog" aria-labelledby="year-end-title">
+  <div class="year-end-inner">
+    <button class="year-end-close" type="button" aria-label="Fechar anúncio" data-close-promo>×</button>
+    <p class="year-end-eyebrow">Especial de fim de ano ✦</p>
+    <h2 id="year-end-title">Queima de estoque</h2>
+    <p class="year-end-message">Celebre o novo ano com um brilho especial. Feliz Ano Novo e muito obrigada por fazer parte da Artisean!</p>
+    <div class="year-end-countdown" aria-label="Tempo restante da oferta">
+      <p class="countdown-caption">Ofertas válidas somente até 31/12, às 12h</p>
+      <div class="countdown-values" aria-hidden="true">
+        <span><strong data-countdown-days>--</strong><small>dias</small></span>
+        <span><strong data-countdown-hours>--</strong><small>horas</small></span>
+        <span><strong data-countdown-minutes>--</strong><small>min</small></span>
+        <span><strong data-countdown-seconds>--</strong><small>seg</small></span>
+      </div>
+    </div>
+    <p class="year-end-expired" data-countdown-expired role="status" hidden>Esta oferta de fim de ano foi encerrada. Confira as peças disponíveis no catálogo.</p>
+    <div class="year-end-deals" data-countdown-deals>
+      <a class="year-end-deal" href="#peca-bracelete-curvado" data-promo-link>
+        <img src="pecas/bracelete curvado R$20.jpeg" alt="Bracelete curvado prateado">
+        <span class="year-end-deal-name">Bracelete curvado</span>
+        <span class="year-end-deal-price"><del>R$ 20</del><strong>R$ 12</strong></span>
+      </a>
+      <a class="year-end-deal" href="#peca-bracelete-lunar-prata" data-promo-link>
+        <img src="pecas/bracelete simples de lua R$ 20.jpeg" alt="Bracelete simples com detalhe de lua">
+        <span class="year-end-deal-name">Bracelete de lua simples</span>
+        <span class="year-end-deal-price"><del>R$ 20</del><strong>R$ 12</strong></span>
+      </a>
+      <a class="year-end-deal" href="#peca-corrente-prata-20" data-promo-link>
+        <img src="pecas/Corrente de prata 20 R$.jpeg" alt="Corrente prateada com pingente de cruz">
+        <span class="year-end-deal-name">Corrente de prata</span>
+        <span class="year-end-deal-price"><del>R$ 20</del><strong>R$ 15</strong></span>
+      </a>
+      <a class="year-end-deal" href="#peca-brincos-prata" data-promo-link>
+        <img src="pecas/brincos de prata (promoção fim de ano) R$ 8.jpeg" alt="Modelos de brincos prateados em promoção">
+        <span class="year-end-deal-name">Brincos de prata</span>
+        <span class="year-end-deal-price"><del>R$ 15</del><strong>R$ 8</strong></span>
+      </a>
+    </div>
+    <a class="year-end-cta" href="#catalogo" data-promo-link>Ver as ofertas no catálogo <span aria-hidden="true">↓</span></a>
+  </div>
+</dialog>
 <div id="root"></div>
+<button class="year-end-reopen" type="button" data-open-promo aria-haspopup="dialog" aria-controls="year-end-dialog">Ofertas de fim de ano <span aria-hidden="true">✦</span></button>
 <script src="app.js"></script>
 <script src="motion.js"></script>
+<script src="campaign.js"></script>
 
 </body></html>
